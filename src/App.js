@@ -1,25 +1,48 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState, useEffect } from "react";
+import "./styles/global.css";
 
-function App() {
+import { ThemeProvider } from "./context/ThemeContext";
+import Navbar   from "./components/Navbar";
+import Hero     from "./components/Hero";
+import Projects from "./components/Projects";
+import Skills   from "./components/Skills";
+import Contact  from "./components/Contact";
+import Footer   from "./components/Footer";
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState("about");
+  const [visible, setVisible] = useState({});
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+            setVisible((prev) => ({ ...prev, [entry.target.id]: true }));
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    const sections = ["about", "projects", "skills", "contact"];
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider>
+      <Navbar   activeSection={activeSection} />
+      <Hero     visible={visible.about}    />
+      <Projects visible={visible.projects} />
+      <Skills   visible={visible.skills}   />
+      <Contact  visible={visible.contact}  />
+      <Footer />
+    </ThemeProvider>
   );
 }
-
-export default App;
