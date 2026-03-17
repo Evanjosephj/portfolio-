@@ -2,11 +2,9 @@ import "./Projects.css";
 import { projects } from "../data/portfolioData";
 
 import { FaGithub, FaExternalLinkAlt, FaTrain, FaMobileAlt } from "react-icons/fa";
-import { SiMongodb } from "react-icons/si";
-import { MdOutlinePrecisionManufacturing } from "react-icons/md";
-import { TbBrain } from "react-icons/tb";
+
 import { BsRobot } from "react-icons/bs";
-import { AiOutlineStock } from "react-icons/ai";
+
 
 // Map icon key → React Icon component with color
 const PROJECT_ICONS = {

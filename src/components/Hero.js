@@ -3,8 +3,8 @@ import "./Hero.css";
 import { personalInfo } from "../data/portfolioData";
 
 import { FaReact, FaNodeJs, FaPython, FaGit, FaGithub, FaHtml5, FaCss3Alt } from "react-icons/fa";
-import { SiMongodb, SiJavascript, SiExpress, SiFastapi, SiPostman, SiExpo, SiMongoose } from "react-icons/si";
-import { TbBrandReactNative, TbApi } from "react-icons/tb";
+import { SiMongodb, SiJavascript, SiExpress, SiFastapi, SiPostman, SiExpo } from "react-icons/si";
+import { TbBrandReactNative } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 import { BsDatabase } from "react-icons/bs";
 import { HiLocationMarker } from "react-icons/hi";
